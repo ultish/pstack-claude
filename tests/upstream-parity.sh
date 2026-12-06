@@ -42,6 +42,32 @@ stale=$(for f in how why architect interrogate reflect; do [ -d $p/skills/$f/ref
   for b in shipping autopilot-full autopilot-stack; do [ -f $p/skills/poteto-mode/playbooks/$b.md ] || echo "$b.md missing"; done)
 report "upstream file layout" "$stale"
 
+report "no Graphite command to run" "$(grep -rnE --include='*.md' '`gt [a-z]' $p/skills $p/agents)"
+
+help=$p/skills/poteto-help/SKILL.md
+budget=$(if grep -q 'Ask for a budget' $p/skills/setup-pstack/SKILL.md; then
+  grep -E '^2\. Run \[`/setup-pstack`\]' $help | grep -q budget || echo "setup step does not mention the budget"
+  grep -F '[`/setup-pstack`](../setup-pstack/SKILL.md) |' $help | grep -q budget || echo "table row does not mention the budget"
+  grep -E '^If cost is the worry' $help | grep -q budget || echo "cost advice does not mention the budget"
+fi)
+report "poteto-help describes the budget setup-pstack asks for" "$budget"
+
+typed=$(row=$(grep -F "| A skill didn't load on its own |" $help)
+  for f in $p/skills/*/SKILL.md; do n=$(basename "$(dirname "$f")")
+    if grep -q '^disable-model-invocation: true' "$f"; then
+      case $row in (*"\`/$n\`"*) ;; (*) echo "$n loads only when typed, not listed" ;; esac
+    else
+      case $row in (*"\`/$n\`"*) echo "$n listed as typed-only, but loads on its own" ;; esac
+    fi
+  done)
+report "poteto-help names the skills that load only when typed" "$typed"
+
+reply=$(grep '^\*\*Reply:\*\*' $p/skills/poteto-mode/playbooks/feature.md | grep -q 'throughput checkpoint' || echo "feature.md Reply omits the throughput checkpoint it has the agent write")
+report "feature reply reports the checkpoint" "$reply"
+
+stray=$(for f in $p/agents/*.md; do awk 'FNR==1&&/^---$/{f=1;next} f==1&&/^---$/{f=2;next} f==2&&/^(model|color|effort|tools):/{print FILENAME": "$0" is outside the frontmatter"}' "$f"; done)
+report "agent settings sit in the frontmatter" "$stray"
+
 if command -v claude >/dev/null; then
   out=$(for t in . plugins/*; do r=$(claude plugin validate "$t" 2>&1) || printf '%s\n%s\n' "$t" "$r"; done)
   report "claude plugin validate" "$out"
