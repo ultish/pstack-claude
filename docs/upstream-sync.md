@@ -9,6 +9,47 @@ diffed against, so the next comparison only has to cover what changed since.
 
 ## Last compared
 
+- **Upstream commit:** `ab87fbc2` (origin/main on 2026-12-07; last commit touching `pstack/`: `aa9d1dfe`)
+- **Compared on:** 2026-12-07, for the items deferred on 2026-11-24 only
+- **Prior sync point:** `9e278fe4` for everything else. See the entry below.
+
+### Findings from this comparison (deferred items ported)
+
+`plugins/pstack` bumped to `0.14.0`. The deferred items now follow upstream: `agents/`,
+`poteto-mode` (SKILL, `worker.md`, every playbook, `check-plan` deleted), `how`, `why`,
+`architect`, `arena`, `interrogate`, `reflect`, `swarm`, `figure-it-out`, `setup-pstack`,
+`poteto-help`. The reference files upstream folded away are deleted. `shipping`,
+`autopilot-full` and `autopilot-stack` are ported for the first time: upstream no longer needs
+Graphite, so `TODO.md` is deleted. Upstream removed Orchestrate, so it is not ported. `no-prose`
+(`aa9d1dfe`) came along because `poteto-help` and its recipes now point at it. Check with
+`bash tests/upstream-parity.sh`.
+
+**Where this port differs, and why:**
+
+| Upstream | Here | Reason |
+| --- | --- | --- |
+| Cursor Projects workers | `Agent` calls | No Projects in Claude Code. The `worker.md` kickoff line covers every agent. |
+| Cursor cloud agents | `Agent` with `isolation: "remote"`, else a worktree | Closest equivalent. |
+| Root agent's store | A directory the root names in the brief | No built-in store. |
+| Origin forge (`origin pr`) | `gh` or `glab` through `scripts/git-host.sh` | No Origin CLI. GitLab support is a local feature. |
+| `~/.cursor/rules/pstack-models.mdc` | `~/.claude/pstack-models.md` plus an `@` include | No always-applied rules. |
+| Model slugs with effort (`-xhigh`) | Model plus the `Agent` tool's `effort` | Same control, separate parameter. The budget question is ported on this basis. |
+| `-fast` slugs and fast-only rules | Left out | Fast mode is a session toggle, not a per-agent choice. |
+| Gemini panel seat | `claude-sonnet-5-5` | No Gemini models. |
+| Cross-judge and adversary from another vendor | A different Claude model family | Only one vendor. |
+| `readonly` subagents | A "do not write or edit" instruction | `Agent` has no read-only flag. |
+| Agent `is_background` | Left out | `Agent` calls already run in the background. |
+| Cursor's built-in `babysit` and `create-skill` | Any same-named skill, and `plugin-dev:skill-development` | Not built in here. |
+| `disable-model-invocation: true` | Only where the local file already had it (not on `no-prose`) | Skills stay model-invocable. |
+| `/statechart` row for Lean 4 | The local TLA+ description | Lean 4 support (`4d5593ed`, `eb55343a`) is not in the local `statechart`. |
+| `poteto-help` Cursor install, Custom Modes, guide links, `make-bot-ui` | Local Claude Code text | Cursor-only, or not ported. |
+| `bugbot-triage.md` | Kept | `babysit` still points at it. |
+
+**Still not ported from `9e278fe4..aa9d1dfe`:** the Lean 4 `statechart` work, README, guide,
+`plugin.json`.
+
+## Prior comparison (2026-11-24, superseded by the entry above)
+
 - **Upstream commit:** `9e278fe4` (origin/main on 2026-11-24; 14 commits touch `pstack/` since `9580c23`)
 - **Compared on:** 2026-11-24
 - **Prior sync point:** `9580c23`. See the entry below.

@@ -158,7 +158,7 @@
   </div>
   <div id="main">
     <div id="topbar">
-      <button class="pill-btn active" data-filter="all">All (81)</button>
+      <button class="pill-btn active" data-filter="all">All (99)</button>
       <button class="pill-btn" data-filter="cross">Cross-plugin only</button>
       <button class="pill-btn" data-filter="routing">poteto-mode routing</button>
       <button class="pill-btn" id="reset-btn" style="margin-left:auto;">Reset view</button>
@@ -211,7 +211,7 @@
    "id": "create-verification-skill",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Generate a project-local verification skill that drives your app the way a user does \u2014 any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has"
+   "desc": "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has"
   },
   "figure-it-out": {
    "id": "figure-it-out",
@@ -229,7 +229,7 @@
    "id": "interrogate",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Multiple LLM reviewers challenge changes from independent angles."
+   "desc": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive."
   },
   "maintain-verification-skill": {
    "id": "maintain-verification-skill",
@@ -469,13 +469,13 @@
    "id": "reflect",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect."
+   "desc": "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect."
   },
   "setup-pstack": {
    "id": "setup-pstack",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Configure which models pstack uses per role. Detects your available Claude models and writes a per-role override file that the user includes from their CLAUDE.md. Use for /setup-pstack, \"configure pstack models\", or chan"
+   "desc": "Configure which models pstack uses per role and at what reasoning budget. Detects your available Claude models and writes a per-role override file that the user includes from their CLAUDE.md. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing pstack's model choices."
   },
   "show-me-your-work": {
    "id": "show-me-your-work",
@@ -505,7 +505,7 @@
    "id": "technical-writing",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Layered technical-writing standard: Di\u00e1taxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR desc"
+   "desc": "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR desc"
   },
   "typescript-best-practices": {
    "id": "typescript-best-practices",
@@ -631,7 +631,7 @@
    "id": "poteto-agent",
    "type": "agent",
    "plugin": "pstack",
-   "desc": "Routing target for the poteto-mode skill and any request for poteto's style. Use this agent whenever poteto-mode's playbooks dispatch a code-writing delegate or ad-hoc helper subagent \u2014 it is the default subagent type fo"
+   "desc": "Routing target for the poteto-mode skill and any request for poteto's style. Use this agent whenever poteto-mode's playbooks dispatch a code-writing delegate or ad-hoc helper subagent — it is the default subagent type fo"
   },
   "playbook:bug-fix": {
    "id": "playbook:bug-fix",
@@ -765,29 +765,36 @@
    "plugin": "pstack",
    "label": "refactoring",
    "desc": ""
+  },
+  "playbook:shipping": {
+   "id": "playbook:shipping",
+   "type": "playbook",
+   "plugin": "pstack",
+   "label": "shipping",
+   "desc": ""
+  },
+  "playbook:autopilot-full": {
+   "id": "playbook:autopilot-full",
+   "type": "playbook",
+   "plugin": "pstack",
+   "label": "autopilot-full",
+   "desc": ""
+  },
+  "playbook:autopilot-stack": {
+   "id": "playbook:autopilot-stack",
+   "type": "playbook",
+   "plugin": "pstack",
+   "label": "autopilot-stack",
+   "desc": ""
+  },
+  "no-prose": {
+   "id": "no-prose",
+   "type": "skill",
+   "plugin": "pstack",
+   "desc": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose."
   }
  },
  "edges": [
-  [
-   "architect",
-   "arena",
-   "mentions"
-  ],
-  [
-   "architect",
-   "why",
-   "mentions"
-  ],
-  [
-   "architect",
-   "interrogate",
-   "mentions"
-  ],
-  [
-   "architect",
-   "how",
-   "mentions"
-  ],
   [
    "automate-me",
    "unslop",
@@ -879,26 +886,6 @@
    "mentions"
   ],
   [
-   "figure-it-out",
-   "architect",
-   "mentions"
-  ],
-  [
-   "figure-it-out",
-   "arena",
-   "mentions"
-  ],
-  [
-   "figure-it-out",
-   "poteto-mode",
-   "mentions"
-  ],
-  [
-   "figure-it-out",
-   "show-me-your-work",
-   "mentions"
-  ],
-  [
    "maintain-verification-skill",
    "create-verification-skill",
    "mentions"
@@ -931,201 +918,6 @@
   [
    "no-comments",
    "principle-redesign-from-first-principles",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-fix-root-causes",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-encode-lessons-in-structure",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "figure-it-out",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-type-system-discipline",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "control-ui",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-laziness-protocol",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "how",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-prove-it-works",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "setup-pstack",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-experience-first",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "swarm",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "poteto-agent",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-model-the-domain",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-boundary-discipline",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-foundational-thinking",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "no-comments",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-make-operations-idempotent",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-exhaust-the-design-space",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-redesign-from-first-principles",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "architect",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "arena",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "technical-writing",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-subtract-before-you-add",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-build-the-lever",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-never-block-on-the-human",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-minimize-reader-load",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "deslop",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "reflect",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-separate-before-serializing-shared-state",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-migrate-callers-then-delete-legacy-apis",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "why",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "unslop",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "control-cli",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "tdd",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-sequence-verifiable-units",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "show-me-your-work",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "interrogate",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-guard-the-context-window",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-outcome-oriented-execution",
    "mentions"
   ],
   [
@@ -1224,28 +1016,8 @@
    "routes_to"
   ],
   [
-   "poteto-mode",
-   "benchmark-checklist",
-   "mentions"
-  ],
-  [
-   "poteto-mode",
-   "principle-explain-the-number",
-   "mentions"
-  ],
-  [
    "benchmark-checklist",
    "principle-explain-the-number",
-   "mentions"
-  ],
-  [
-   "playbook:perf-issue",
-   "benchmark-checklist",
-   "mentions"
-  ],
-  [
-   "playbook:hillclimb",
-   "benchmark-checklist",
    "mentions"
   ],
   [
@@ -1314,11 +1086,6 @@
    "mentions"
   ],
   [
-   "setup-pstack",
-   "create-verification-skill",
-   "mentions"
-  ],
-  [
    "show-me-your-work",
    "unslop",
    "mentions"
@@ -1341,11 +1108,6 @@
   [
    "technical-writing",
    "unslop",
-   "mentions"
-  ],
-  [
-   "why",
-   "how",
    "mentions"
   ],
   [
@@ -1394,13 +1156,303 @@
    "mentions"
   ],
   [
-   "playbook:bug-fix",
+   "poteto-mode",
+   "playbook:shipping",
+   "routes_to"
+  ],
+  [
+   "poteto-mode",
+   "playbook:autopilot-full",
+   "routes_to"
+  ],
+  [
+   "poteto-mode",
+   "playbook:autopilot-stack",
+   "routes_to"
+  ],
+  [
+   "poteto-mode",
    "architect",
    "mentions"
   ],
   [
+   "poteto-mode",
+   "arena",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "benchmark-checklist",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "figure-it-out",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "interrogate",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "no-comments",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-attack-the-premise",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-boundary-discipline",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-build-the-lever",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-encode-lessons-in-structure",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-exhaust-the-design-space",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-experience-first",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-explain-the-number",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-fix-root-causes",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-foundational-thinking",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-guard-the-context-window",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-laziness-protocol",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-make-operations-idempotent",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-migrate-callers-then-delete-legacy-apis",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-minimize-reader-load",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-model-the-domain",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-never-block-on-the-human",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-outcome-oriented-execution",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-prove-it-works",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-redesign-from-first-principles",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-separate-before-serializing-shared-state",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-sequence-verifiable-units",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-subtract-before-you-add",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-test-behavior-not-implementation",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "principle-type-system-discipline",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "show-me-your-work",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "swarm",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "technical-writing",
+   "mentions"
+  ],
+  [
+   "poteto-mode",
+   "unslop",
+   "mentions"
+  ],
+  [
+   "architect",
+   "arena",
+   "mentions"
+  ],
+  [
+   "arena",
+   "poteto-mode",
+   "mentions"
+  ],
+  [
+   "arena",
+   "principle-prove-it-works",
+   "mentions"
+  ],
+  [
+   "arena",
+   "principle-redesign-from-first-principles",
+   "mentions"
+  ],
+  [
+   "arena",
+   "principle-separate-before-serializing-shared-state",
+   "mentions"
+  ],
+  [
+   "interrogate",
+   "arena",
+   "mentions"
+  ],
+  [
+   "interrogate",
+   "in-your-own-words",
+   "mentions"
+  ],
+  [
+   "swarm",
+   "poteto-mode",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "architect",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "arena",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "poteto-mode",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "principle-encode-lessons-in-structure",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "principle-foundational-thinking",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "principle-laziness-protocol",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "principle-never-block-on-the-human",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "principle-prove-it-works",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "principle-separate-before-serializing-shared-state",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "principle-sequence-verifiable-units",
+   "mentions"
+  ],
+  [
+   "figure-it-out",
+   "show-me-your-work",
+   "mentions"
+  ],
+  [
+   "no-prose",
+   "playbook:eval",
+   "mentions"
+  ],
+  [
+   "no-prose",
+   "poteto-mode",
+   "mentions"
+  ],
+  [
+   "no-prose",
+   "principle-encode-lessons-in-structure",
+   "mentions"
+  ],
+  [
    "playbook:bug-fix",
-   "why",
+   "principle-sequence-verifiable-units",
    "mentions"
   ],
   [
@@ -1410,12 +1462,7 @@
   ],
   [
    "playbook:bug-fix",
-   "interrogate",
-   "mentions"
-  ],
-  [
-   "playbook:bug-fix",
-   "how",
+   "why",
    "mentions"
   ],
   [
@@ -1424,8 +1471,28 @@
    "mentions"
   ],
   [
+   "playbook:multi-phase-plan",
+   "playbook:prototype",
+   "mentions"
+  ],
+  [
+   "playbook:multi-phase-plan",
+   "principle-sequence-verifiable-units",
+   "mentions"
+  ],
+  [
+   "playbook:autonomous-run",
+   "principle-sequence-verifiable-units",
+   "mentions"
+  ],
+  [
    "playbook:autonomous-run",
    "show-me-your-work",
+   "mentions"
+  ],
+  [
+   "playbook:authoring-a-skill",
+   "principle-encode-lessons-in-structure",
    "mentions"
   ],
   [
@@ -1445,12 +1512,12 @@
   ],
   [
    "playbook:prototype",
-   "architect",
+   "principle-exhaust-the-design-space",
    "mentions"
   ],
   [
    "playbook:investigation",
-   "architect",
+   "unslop",
    "mentions"
   ],
   [
@@ -1459,58 +1526,78 @@
    "mentions"
   ],
   [
-   "playbook:investigation",
-   "unslop",
+   "playbook:autopilot-full",
+   "ketchup",
    "mentions"
   ],
   [
-   "playbook:investigation",
-   "how",
+   "playbook:autopilot-full",
+   "playbook:babysit",
    "mentions"
   ],
   [
+   "playbook:autopilot-full",
    "playbook:opening-a-pr",
-   "technical-writing",
    "mentions"
   ],
   [
-   "playbook:opening-a-pr",
-   "unslop",
+   "playbook:autopilot-full",
+   "playbook:shipping",
    "mentions"
   ],
   [
-   "playbook:opening-a-pr",
-   "control-cli",
+   "playbook:autopilot-full",
+   "show-me-your-work",
    "mentions"
   ],
   [
-   "playbook:opening-a-pr",
-   "poteto-mode",
-   "mentions"
-  ],
-  [
-   "playbook:opening-a-pr",
-   "control-ui",
-   "mentions"
-  ],
-  [
-   "playbook:opening-a-pr",
-   "no-comments",
-   "mentions"
-  ],
-  [
-   "playbook:opening-a-pr",
-   "interrogate",
-   "mentions"
-  ],
-  [
-   "playbook:opening-a-pr",
-   "deslop",
+   "playbook:autopilot-full",
+   "swarm",
    "mentions"
   ],
   [
    "playbook:hillclimb",
-   "how",
+   "benchmark-checklist",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "playbook:autonomous-run",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "playbook:perf-issue",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "principle-build-the-lever",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "principle-guard-the-context-window",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "principle-laziness-protocol",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "principle-prove-it-works",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "principle-separate-before-serializing-shared-state",
+   "mentions"
+  ],
+  [
+   "playbook:hillclimb",
+   "principle-sequence-verifiable-units",
    "mentions"
   ],
   [
@@ -1519,13 +1606,8 @@
    "mentions"
   ],
   [
-   "playbook:feature",
-   "architect",
-   "mentions"
-  ],
-  [
-   "playbook:feature",
-   "principle-model-the-domain",
+   "playbook:autopilot-stack",
+   "playbook:opening-a-pr",
    "mentions"
   ],
   [
@@ -1535,37 +1617,47 @@
   ],
   [
    "playbook:feature",
-   "interrogate",
+   "principle-model-the-domain",
    "mentions"
   ],
   [
    "playbook:feature",
-   "how",
+   "principle-separate-before-serializing-shared-state",
+   "mentions"
+  ],
+  [
+   "playbook:feature",
+   "principle-sequence-verifiable-units",
+   "mentions"
+  ],
+  [
+   "playbook:visual-parity",
+   "principle-separate-before-serializing-shared-state",
    "mentions"
   ],
   [
    "playbook:perf-issue",
-   "architect",
+   "benchmark-checklist",
    "mentions"
   ],
   [
    "playbook:perf-issue",
-   "how",
+   "playbook:hillclimb",
+   "mentions"
+  ],
+  [
+   "playbook:perf-issue",
+   "principle-sequence-verifiable-units",
+   "mentions"
+  ],
+  [
+   "playbook:runtime-forensics",
+   "principle-guard-the-context-window",
    "mentions"
   ],
   [
    "playbook:refactoring",
    "architect",
-   "mentions"
-  ],
-  [
-   "playbook:refactoring",
-   "principle-migrate-callers-then-delete-legacy-apis",
-   "mentions"
-  ],
-  [
-   "playbook:refactoring",
-   "principle-model-the-domain",
    "mentions"
   ],
   [
@@ -1575,7 +1667,7 @@
   ],
   [
    "playbook:refactoring",
-   "principle-subtract-before-you-add",
+   "principle-foundational-thinking",
    "mentions"
   ],
   [
@@ -1585,17 +1677,7 @@
   ],
   [
    "playbook:refactoring",
-   "principle-foundational-thinking",
-   "mentions"
-  ],
-  [
-   "playbook:refactoring",
-   "principle-prove-it-works",
-   "mentions"
-  ],
-  [
-   "playbook:refactoring",
-   "how",
+   "principle-migrate-callers-then-delete-legacy-apis",
    "mentions"
   ],
   [
@@ -1605,7 +1687,27 @@
   ],
   [
    "playbook:refactoring",
+   "principle-model-the-domain",
+   "mentions"
+  ],
+  [
+   "playbook:refactoring",
+   "principle-prove-it-works",
+   "mentions"
+  ],
+  [
+   "playbook:refactoring",
    "principle-redesign-from-first-principles",
+   "mentions"
+  ],
+  [
+   "playbook:refactoring",
+   "principle-sequence-verifiable-units",
+   "mentions"
+  ],
+  [
+   "playbook:refactoring",
+   "principle-subtract-before-you-add",
    "mentions"
   ]
  ]

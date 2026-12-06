@@ -34,9 +34,8 @@ The arena line is an instruction to the model, not a hard block. Skills and play
 ## Differences from upstream
 
 - GitHub and GitLab both work. Skills that call a PR host detect `gh` or `glab` first, and the `babysit` watcher reads GitLab directly. See `docs/gitlab-support.md`.
-- `reflect` reads Claude Code's transcript format instead of Cursor's.
 - `docs/index.html` is a browsable map of every skill, playbook, and agent.
-- Four playbooks are not ported (`orchestrate`, `autopilot-full`, `autopilot-stack`, `shipping`). They rely on Cursor background agents and Graphite. `TODO.md` covers what a port would take.
+- Cursor-only features (Cursor Projects, Origin, Gemini panel seats, `-fast` model slugs) are translated or left out. `docs/upstream-sync.md` lists each one.
 
 ## Docs
 

@@ -24,7 +24,7 @@ The N candidates will receive the same prompt, so the prompt is the contract. Ge
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`. The rubric is the picker's tool in Phase D; candidates only see the task.
-3. Pick the runners. Use the `arena runners` line in `~/.claude/pstack-models.md`. If the file or that line is missing, default to one each on `claude-opus-5-5`, `claude-fable-5-1`, `claude-sonnet-5`. A `no model override` entry in this line or the cross-judge line means the parent model, so omit `model` for it. If the `Agent` tool rejects a configured entry, run that seat on its family's default and say so. Families go by model line: `claude-opus-*`, `claude-fable-*`, and `claude-sonnet-*`. With no family match, use `claude-opus-5-5`. If it rejects a default, use the closest valid value of the same family from its error message. Spawn more when the arena covers multiple design directions. Same model N times when the work is generation-bound rather than judgment-sensitive.
+3. Pick the runners from the `arena runners` line in `~/.claude/pstack-models.md`, by default `claude-fable-5-2`, `claude-opus-5-5`, and `claude-sonnet-5-5`, each at `high` effort. A `no model override` entry is the parent model, so omit `model`. If the `Agent` tool rejects a slug, use the nearest valid value of the same family or drop the seat, keep at least two runners, and say so. Families go by model line: `claude-fable-*`, `claude-opus-*`, and `claude-sonnet-*`. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.
 4. Assign output paths. Each candidate writes to its own location (a git worktree where possible — the `Agent` tool's `isolation: "worktree"` option gives each candidate its own worktree automatically — otherwise `/tmp/arena-<slug>/candidate-<n>/`). N candidates writing to the same path is shared mutable state and fails the **separate-before-serializing-shared-state** principle skill test.
 
 ## Phase B: Fan out
@@ -37,17 +37,17 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout in
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, choose one model from the `arena cross-judge pool` line in `~/.claude/pstack-models.md`. If the file or that line is missing, choose from `claude-opus-5-5`, `claude-fable-5-1`, `claude-sonnet-5`. Prefer a different model family from the parent's. Spawn one judge subagent on that model, with `subagent_type: "general-purpose"` and an explicit instruction not to write or edit any files — Claude Code's `Agent` tool has no read-only flag, so the restriction is a prompt instruction, not a tool-level one. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Spawning while candidates are still writing means the judge sees partial or empty outputs and reports them as dropouts.
+After all Phase B candidates complete, spawn one judge from the `arena cross-judge pool` line in `~/.claude/pstack-models.md`, by default `claude-opus-5-5` and `claude-sonnet-5-5` at `high` effort. The judge is never from the parent's model family, so use the first entry from another family. A `no model override` entry is the parent model. If you do not know the parent's model, use the first entry and say that the family check did not run. If the `Agent` tool rejects a slug, use the nearest valid value of the same family, then the next such entry, or skip the judge, and say so. Use `subagent_type: "general-purpose"` and tell it not to write or edit any file. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base. Don't spawn it while candidates are still writing.
 
 ## Phase D: Pick a base
 
 Read every candidate end to end before picking. Skimming N candidates surfaces only the candidate whose surface looks most familiar.
 
-Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare against the cross-judge. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous. Read both rationales before deciding.
+Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare against the cross-judge when Phase C ran one. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous. Read both rationales before deciding.
 
 Pick the base on which candidate a future maintainer can extend most easily without breaking invariants. Prefer the cleaner boundary or smaller surface area when two feel tied, per the Laziness Protocol.
 
-Record the pick and the reason in a short synthesis note alongside the base artifact, including the cross-judge's verdict.
+Record the pick and the reason in a short synthesis note alongside the base artifact, including the cross-judge's verdict or that Phase C skipped the judge.
 
 ## Phase E: Graft
 
