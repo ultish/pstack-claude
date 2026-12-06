@@ -9,6 +9,33 @@ diffed against, so the next comparison only has to cover what changed since.
 
 ## Last compared
 
+- **Upstream commit:** `ab87fbc2` (origin/main on 2026-12-05; 3 commits touch `pstack/` since `9e278fe4`, the last is `aa9d1dfe`; none touch `cursor-team-kit/`)
+- **Compared on:** 2026-12-07
+- **Prior sync point:** `9e278fe4`. See the entry below.
+
+### Findings from this comparison (U22)
+
+Method: the local `statechart` matched upstream `9e278fe4` apart from the package name, so it was
+copied from upstream `HEAD`. `plugins/pstack` bumped to `0.14.0`. `cursor-team-kit` is unchanged.
+
+- **Ported: `statechart` Lean 4 mode** (`4d5593ed`): `scripts/lean/`, its tests and corpus,
+  `statechart.ts`, `worker.ts`, `SKILL.md`, `references/render.md`. The package stays
+  `@pstack-claude/statechart`. Lean is not installed here, so the tests that need it were skipped.
+- **Ported: `statechart` prose pass** (`eb55343a`). Its `harness/` copy is not ported.
+- **Ported: new `no-prose` skill** (`aa9d1dfe`), typed-only. `.cursor/rules` and `.cursor/skills`
+  became `.claude/rules` and `.claude/skills`. The "judge model from another vendor" became a judge
+  subagent on a model other than the one that produced the runs, since the `Agent` tool only runs
+  Claude models. Added to `docs/index.html`.
+- **Deferred to the follow-up unit** (`aa9d1dfe`, files on the deferred list below):
+  `poteto-mode/playbooks/eval.md` (controls, preregistration, bias checks), and in `poteto-help` the
+  `/no-prose` row and close call, the new `/statechart` row wording, and the `/reframe` and
+  `/no-prose` lines in `references/recipes.md`. Until `eval.md` is ported, `no-prose` step 3 follows
+  the local Eval playbook.
+- **Not ported:** README, `docs/guide/`, and the `plugin.json` version bumps.
+- **Still deferred from U5:** the list in the entry below.
+
+## Prior comparison (2026-11-24, superseded by the entry above)
+
 - **Upstream commit:** `9e278fe4` (origin/main on 2026-11-24; 14 commits touch `pstack/` since `9580c23`)
 - **Compared on:** 2026-11-24
 - **Prior sync point:** `9580c23`. See the entry below.
@@ -502,7 +529,8 @@ git -C ~/Developer/pstack show <commit> -- <path>
 
 # 5. Update "Last compared" above with the new upstream SHA, date, and findings.
 
-# 6. Update the date and SHA in README.md's "Upstream sync" section to match.
+# 6. Update the date and SHA in README.md's 'Last synced' line to match, then check it:
+bash tests/upstream-sync.sh
 ```
 
 Prefer step 2's commit-range log over a raw recursive `diff` of the skill
