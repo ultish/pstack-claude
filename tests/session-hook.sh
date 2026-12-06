@@ -21,4 +21,15 @@ check "override only appends to default output" $r
 check "DISABLE_SESSION_HOOK=1 silences everything" $r
 case "$(run PSTACK_ENABLE_ARENA=1 PSTACK_DISABLE_WORKTREES=1)" in *'Do not start the arena'*) r=no;; *'Do not create git worktrees'*) r=ok;; *) r=no;; esac
 check "composes with ENABLE_ARENA=1" $r
+arena_line=$(printf '%s\n' "$base" | grep 'Do not start the arena skill')
+borrowers=$(grep -rlE 'Phases? [A-F]\b.*\*\*arena\*\*|\*\*arena\*\* skill.s Phase' "$CLAUDE_PLUGIN_ROOT/skills" --include='*.md' | grep -v '/skills/arena/')
+[ -n "$borrowers" ] && r=ok || r=no
+check "found skills that borrow arena's steps" $r
+for f in $borrowers; do
+  case $f in */SKILL.md) n=$(basename "$(dirname "$f")");; */playbooks/*) n="the $(basename "$f" .md) playbook";; *) n=$f;; esac
+  case "$arena_line" in *'does not cover'*"$n"*'spawn'*) r=ok;; *) r=no;; esac
+  check "arena line leaves $n its own fan-out" $r
+done
+case "$arena_line" in *'Run it only when the user explicitly asks'*) r=ok;; *) r=no;; esac
+check "unset: arena itself still needs an explicit ask" $r
 exit $fail
