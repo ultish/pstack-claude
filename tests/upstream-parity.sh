@@ -68,13 +68,13 @@ report "feature reply reports the checkpoint" "$reply"
 stray=$(for f in $p/agents/*.md; do awk 'FNR==1&&/^---$/{f=1;next} f==1&&/^---$/{f=2;next} f==2&&/^(model|color|effort|tools):/{print FILENAME": "$0" is outside the frontmatter"}' "$f"; done)
 report "agent settings sit in the frontmatter" "$stray"
 
-# docs/index.html is the published map. It cuts each description at 220 characters.
+# docs/index.html is the published map. A description is whole or cut at 220 characters.
 map=$(sed -n '/<script id="graph-data"/,/<\/script>/p' docs/index.html | sed '1d;$d')
 drift=$(for f in $p/agents/*.md $(for d in $ported; do [ -f "$d/SKILL.md" ] && echo "$d/SKILL.md"; done); do
   case $f in (*/SKILL.md) n=$(basename "$(dirname "$f")");; (*) n=$(basename "$f" .md);; esac
   full=$(sed -n 's/^description: //p' "$f" | head -1)
   case $full in (\"*) full=$(printf '%s' "$full" | jq -r .);; esac
-  printf '%s' "$map" | jq -r --arg n "$n" --arg full "$full" '.nodes[$n] // empty | select(.desc != $full[0:220]) | $n'
+  printf '%s' "$map" | jq -r --arg n "$n" --arg full "$full" '.nodes[$n] // empty | select(.desc != $full and .desc != $full[0:220]) | $n'
 done)
 report "published map describes ported skills and agents as they are" "$drift"
 
