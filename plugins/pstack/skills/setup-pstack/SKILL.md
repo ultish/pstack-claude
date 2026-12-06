@@ -39,7 +39,7 @@ For panel roles (arena runners, interrogate reviewers) the value is a list, and 
 
 ### 4. Validate
 
-Every slug written must be in the detected set. `no model override` is not a slug and is always valid. If a chosen slug isn't available, stop and ask again. An override sheet pointing at a model the user can't use breaks every delegation that reads it.
+Every slug written must be in the detected set. `no model override` is not a slug and is always valid. If a chosen slug isn't available, stop and ask again.
 
 ### 5. Write the override sheet
 

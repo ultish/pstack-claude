@@ -40,6 +40,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/poteto-mode open the pr. small ordered commits, evidence in the description.`
 - `/poteto-mode babysit this pr. get it green.` For status only: `/poteto-mode check on pr <number>. anything outstanding?`
+- `/poteto-mode land the stack.`
 
 ## Away and back
 
