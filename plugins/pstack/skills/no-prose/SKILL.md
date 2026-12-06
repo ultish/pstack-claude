@@ -1,6 +1,7 @@
 ---
 name: no-prose
 description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose."
+disable-model-invocation: true
 ---
 
 # No prose
@@ -35,7 +36,7 @@ Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mod
    - Condition B has domain-only instructions.
    - Condition C has minimal root instructions only, with zero skills and zero extra docs.
 4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
-5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge on a different model, counterbalancing order for pairwise comparisons.
+5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge subagent on a model other than the one that produced the runs, counterbalancing order for pairwise comparisons.
 
 ## 4. Report, prune by the rule, and encode failures
 

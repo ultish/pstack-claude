@@ -11,18 +11,19 @@ diffed against, so the next comparison only has to cover what changed since.
 
 - **Upstream commit:** `ab87fbc2` (origin/main on 2026-12-07; last commit touching `pstack/`: `aa9d1dfe`)
 - **Compared on:** 2026-12-07, for the items deferred on 2026-11-24 only
-- **Prior sync point:** `9e278fe4` for everything else. See the entry below.
+- **Prior sync point:** `9e278fe4` for the deferred items, `ab87fbc2` (U22) for everything else. See the entries below.
 
 ### Findings from this comparison (deferred items ported)
 
-`plugins/pstack` bumped to `0.14.0`. The deferred items now follow upstream: `agents/`,
+`plugins/pstack` bumped to `0.15.0`. The deferred items now follow upstream: `agents/`,
 `poteto-mode` (SKILL, `worker.md`, every playbook, `check-plan` deleted), `how`, `why`,
 `architect`, `arena`, `interrogate`, `reflect`, `swarm`, `figure-it-out`, `setup-pstack`,
 `poteto-help`. The reference files upstream folded away are deleted. `shipping`,
 `autopilot-full` and `autopilot-stack` are ported for the first time: upstream no longer needs
-Graphite, so `TODO.md` is deleted. Upstream removed Orchestrate, so it is not ported. `no-prose`
-(`aa9d1dfe`) came along because `poteto-help` and its recipes now point at it. Check with
-`bash tests/upstream-parity.sh`.
+Graphite, so `TODO.md` is deleted. Upstream removed Orchestrate, so it is not ported. The
+`aa9d1dfe` edits U22 left for this unit (the Eval playbook, and the `/no-prose` and `/statechart`
+lines in `poteto-help`) are in. `no-prose` and Lean 4 `statechart` themselves came from U22. Check
+with `bash tests/upstream-parity.sh`.
 
 **Where this port differs, and why:**
 
@@ -40,8 +41,7 @@ Graphite, so `TODO.md` is deleted. Upstream removed Orchestrate, so it is not po
 | `readonly` subagents | A "do not write or edit" instruction | `Agent` has no read-only flag. |
 | Agent `is_background` | Left out | `Agent` calls already run in the background. |
 | Cursor's built-in `babysit` and `create-skill` | Any same-named skill, and `plugin-dev:skill-development` | Not built in here. |
-| `disable-model-invocation: true` | Only where the local file already had it (not on `no-prose`) | Skills stay model-invocable. |
-| `/statechart` row for Lean 4 | The local TLA+ description | Lean 4 support (`4d5593ed`, `eb55343a`) is not in the local `statechart`. |
+| `disable-model-invocation: true` | Only where the local file already had it, and on `no-prose` | Skills stay model-invocable. |
 | `poteto-help` Cursor install, Custom Modes, guide links, `make-bot-ui` | Local Claude Code text | Cursor-only, or not ported. |
 | `bugbot-triage.md` names Bugbot and "the active forge" | "the bot" (Copilot review, a GitLab review job, security review) and `gh`/`glab` PR/MR list and diffs | No Bugbot or Origin here. |
 | Agent frontmatter (`is_background`, no triggers) | Claude `model`, `effort`, `color`; each description says when to use the agent | Claude Code picks agents by description and has no `is_background`. |
@@ -53,8 +53,37 @@ Graphite, so `TODO.md` is deleted. Upstream removed Orchestrate, so it is not po
 | `poteto-help` and recipes say "chat" | "session" | Claude Code's term. |
 | `poteto-help` says only `/setup-pstack` loads from words | Lists the local typed-only skills | Local frontmatter differs; `tests/upstream-parity.sh` checks the list. |
 
-**Still not ported from `9e278fe4..aa9d1dfe`:** the Lean 4 `statechart` work, README, guide,
-`plugin.json`.
+**Still not ported from `9e278fe4..aa9d1dfe`:** README, guide, `plugin.json`, and the `harness/`
+copies.
+
+## Prior comparison (2026-12-07, U22, superseded by the entry above)
+
+- **Upstream commit:** `ab87fbc2` (origin/main on 2026-12-05; 3 commits touch `pstack/` since `9e278fe4`, the last is `aa9d1dfe`; none touch `cursor-team-kit/`)
+- **Compared on:** 2026-12-07
+- **Prior sync point:** `9e278fe4`. See the entry below.
+
+### Findings from this comparison (U22)
+
+Method: the local `statechart` matched upstream `9e278fe4` apart from the package name, so it was
+copied from upstream `HEAD`. `plugins/pstack` bumped to `0.14.0`. `cursor-team-kit` is unchanged.
+
+- **Ported: `statechart` Lean 4 mode** (`4d5593ed`): `scripts/lean/`, its tests and corpus,
+  `statechart.ts`, `worker.ts`, `SKILL.md`, `references/render.md`. The package stays
+  `@pstack-claude/statechart`. Lean is not installed here, so the tests that need it were skipped.
+- **Ported: `statechart` prose pass** (`eb55343a`). Its `harness/` copy is not ported.
+- **Ported: new `no-prose` skill** (`aa9d1dfe`), typed-only. `.cursor/rules` and `.cursor/skills`
+  became `.claude/rules` and `.claude/skills`. The "judge model from another vendor" became a judge
+  subagent on a model other than the one that produced the runs, since the `Agent` tool only runs
+  Claude models. Added to `docs/index.html`.
+- **Deferred to the follow-up unit** (`aa9d1dfe`, files on the deferred list below):
+  `poteto-mode/playbooks/eval.md` (controls, preregistration, bias checks), and in `poteto-help` the
+  `/no-prose` row and close call, the new `/statechart` row wording, and the `/reframe` and
+  `/no-prose` lines in `references/recipes.md`. Until `eval.md` is ported, `no-prose` step 3 follows
+  the local Eval playbook.
+- **Not ported:** README, `docs/guide/`, and the `plugin.json` version bumps.
+- **Still deferred from U5:** the list in the entry below.
+
+Both deferrals were ported in the entry above.
 
 ## Prior comparison (2026-11-24, superseded by the entry above)
 
@@ -551,7 +580,8 @@ git -C ~/Developer/pstack show <commit> -- <path>
 
 # 5. Update "Last compared" above with the new upstream SHA, date, and findings.
 
-# 6. Update the date and SHA in README.md's "Upstream sync" section to match.
+# 6. Update the date and SHA in README.md's 'Last synced' line to match, then check it:
+bash tests/upstream-sync.sh
 ```
 
 Prefer step 2's commit-range log over a raw recursive `diff` of the skill
