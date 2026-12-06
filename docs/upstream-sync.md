@@ -91,7 +91,7 @@ Method: `git merge-file` with `9580c23` as base, taking upstream where the local
 
 ### Local divergences to keep on the next sync
 
-- **Session hook options** (`plugins/pstack/hooks/hooks.json`, README env table, `poteto-help` hook paragraph): `PSTACK_ENABLE_ARENA` and `PSTACK_DISABLE_WORKTREES`. Upstream has no hook. When a playbook or skill is synced, the worktree override line still wins over its worktree instructions, so leave them as upstream. Check with `bash tests/session-hook.sh`.
+- **Session hook options** (`plugins/pstack/hooks/hooks.json`, README env table, `poteto-help` hook paragraph): `PSTACK_ENABLE_ARENA` and `PSTACK_DISABLE_WORKTREES`. Upstream has no hook. The arena line stops the model from starting `arena` itself, not skills that borrow its steps: `interrogate` and the eval playbook still spawn their own subagents, because upstream's `interrogate` runs its reviewers through arena's phases and silencing them would leave one model reviewing alone. When a sync adds another borrower, name it in the line (`tests/session-hook.sh` fails until it is). When a playbook or skill is synced, the worktree override line still wins over its worktree instructions, so leave them as upstream. Check with `bash tests/session-hook.sh`.
 
 ### Findings from this comparison (15 commits touch `pstack/` since `eb4db2b`, none touch `cursor-team-kit/`)
 

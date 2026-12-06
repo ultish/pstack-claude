@@ -229,7 +229,7 @@
    "id": "interrogate",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive."
+   "desc": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings prove"
   },
   "maintain-verification-skill": {
    "id": "maintain-verification-skill",
@@ -475,7 +475,7 @@
    "id": "setup-pstack",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Configure which models pstack uses per role and at what reasoning budget. Detects your available Claude models and writes a per-role override file that the user includes from their CLAUDE.md. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing pstack's model choices."
+   "desc": "Configure which models pstack uses per role and at what reasoning budget. Detects your available Claude models and writes a per-role override file that the user includes from their CLAUDE.md. Use for /setup-pstack, \"conf"
   },
   "show-me-your-work": {
    "id": "show-me-your-work",
@@ -523,7 +523,7 @@
    "id": "why",
    "type": "skill",
    "plugin": "pstack",
-   "desc": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, lo"
+   "desc": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
   },
   "check-compiler-errors": {
    "id": "check-compiler-errors",
@@ -625,13 +625,13 @@
    "id": "comment-sicko",
    "type": "agent",
    "plugin": "pstack",
-   "desc": "A deranged comment-hater that savors deletion and condemns workaround code. Use this agent when the no-comments skill needs to strip narration, banners, commented-out corpses, and workaround-justifying comments from a di"
+   "desc": "A deranged comment-hater that savors deletion and condemns workaround code. Use this agent when the no-comments skill needs to strip comments from a diff or file set before review."
   },
   "poteto-agent": {
    "id": "poteto-agent",
    "type": "agent",
    "plugin": "pstack",
-   "desc": "Routing target for the poteto-mode skill and any request for poteto's style. Use this agent whenever poteto-mode's playbooks dispatch a code-writing delegate or ad-hoc helper subagent — it is the default subagent type fo"
+   "desc": "Delegate subagent for code-writing and helper tasks spawned during a poteto-mode run. Use this agent whenever poteto-mode's playbooks dispatch a code-writing delegate or ad-hoc helper subagent — it is the default subagen"
   },
   "playbook:bug-fix": {
    "id": "playbook:bug-fix",

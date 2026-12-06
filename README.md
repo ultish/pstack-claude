@@ -16,7 +16,7 @@ For a local clone, pass the path on disk to `/plugin marketplace add`.
 
 ## Session hook and options
 
-pstack-claude's `pstack` plugin ships a `SessionStart` hook that upstream doesn't have. It tells each new session to run engineering work (code, design docs, plans, reviews) through `poteto-mode`, and to answer questions about existing code with `how` or `why`. The hook is on by default, and so is a second instruction that stops the model from starting `arena` on its own. Arena fans out several parallel attempts, which is costly. It still runs when you type `/arena` or say "arena this".
+pstack-claude's `pstack` plugin ships a `SessionStart` hook that upstream doesn't have. It tells each new session to run engineering work (code, design docs, plans, reviews) through `poteto-mode`, and to answer questions about existing code with `how` or `why`. The hook is on by default, and so is a second instruction that stops the model from starting `arena` on its own. Arena fans out several parallel attempts, which is costly. It still runs when you type `/arena` or say "arena this". `interrogate` and the eval playbook borrow some of arena's steps, and they still run their own parallel subagents.
 
 Set these under `env` in `~/.claude/settings.json` or `.claude/settings.json`.
 
