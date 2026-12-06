@@ -2,7 +2,7 @@
 
 A Claude Code port of poteto's [`pstack`](https://github.com/cursor/plugins) and the `cursor-team-kit` skills it depends on. Both come from Cursor's open-source [`cursor/plugins`](https://github.com/cursor/plugins) repo. The skills are theirs, so read the upstream repo for what `pstack` is and why you'd want it. This repo only makes it run in Claude Code.
 
-Last synced through upstream commit [`ab87fbc2`](https://github.com/cursor/plugins/commit/ab87fbc2134ca71833bfb23e44ac4cb398960053) on 2026-12-07. `docs/upstream-sync.md` has the details, including what is still deferred.
+Last synced through upstream commit [`ab87fbc2`](https://github.com/cursor/plugins/commit/ab87fbc2134ca71833bfb23e44ac4cb398960053) on 2026-12-07. `docs/upstream-sync.md` has the details, including where this port differs.
 
 ## Install
 
@@ -16,7 +16,7 @@ For a local clone, pass the path on disk to `/plugin marketplace add`.
 
 ## Session hook and options
 
-pstack-claude's `pstack` plugin ships a `SessionStart` hook that upstream doesn't have. It tells each new session to run engineering work (code, design docs, plans, reviews) through `poteto-mode`, and to answer questions about existing code with `how` or `why`. The hook is on by default, and so is a second instruction that stops the model from starting `arena` on its own. Arena fans out several parallel attempts, which is costly. It still runs when you type `/arena` or say "arena this".
+pstack-claude's `pstack` plugin ships a `SessionStart` hook that upstream doesn't have. It tells each new session to run engineering work (code, design docs, plans, reviews) through `poteto-mode`, and to answer questions about existing code with `how` or `why`. The hook is on by default, and so is a second instruction that stops the model from starting `arena` on its own. Arena fans out several parallel attempts, which is costly. It still runs when you type `/arena` or say "arena this". `interrogate` and the eval playbook borrow some of arena's steps, and they still run their own parallel subagents.
 
 Set these under `env` in `~/.claude/settings.json` or `.claude/settings.json`.
 
@@ -34,9 +34,8 @@ The arena line is an instruction to the model, not a hard block. Skills and play
 ## Differences from upstream
 
 - GitHub and GitLab both work. Skills that call a PR host detect `gh` or `glab` first, and the `babysit` watcher reads GitLab directly. See `docs/gitlab-support.md`.
-- `reflect` reads Claude Code's transcript format instead of Cursor's.
 - `docs/index.html` is a browsable map of every skill, playbook, and agent.
-- Four playbooks are not ported (`orchestrate`, `autopilot-full`, `autopilot-stack`, `shipping`). They rely on Cursor background agents and Graphite. `TODO.md` covers what a port would take.
+- Cursor-only features (Cursor Projects, Origin, Gemini panel seats, `-fast` model slugs) are translated or left out. `docs/upstream-sync.md` lists each one.
 
 ## Docs
 

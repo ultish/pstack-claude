@@ -34,11 +34,11 @@ fields; drop them.
 | Cursor's built-in `babysit` skill | no Claude Code built-in equivalent; pstack has no top-level babysit skill either (only the `poteto-mode` playbook) |
 | `readonly` agent flag | no such flag on `Agent`. Pick a `subagent_type` by what it needs: `Explore` for read-only search, `general-purpose` for full tool + MCP access. State the requirement ("needs MCP access for X") instead of a boolean. |
 | `run_in_background: true` on `Task` | not a real `Agent` parameter. Every `Agent` call is inherently async — it returns immediately and the result arrives later as a task notification. Don't tell agents to "set" background mode; it's the default behavior. |
-| `environment: "cloud"` | `isolation: "remote"` is the nearest analog (always runs in a remote cloud environment) — but this needs real design work, not renaming. Left to `TODO.md` for the playbooks that use it. |
+| `environment: "cloud"` | `isolation: "remote"` is the nearest analog (always runs in a remote cloud environment) — the ported playbooks use it for Cursor cloud agents when the session offers it, and a local worktree otherwise. |
 | `environment` field generally | `isolation: "worktree"` is the local analog for parallel-mutation isolation (expensive, use only when agents would otherwise conflict). |
 
 Real `Agent` tool parameters today: `description`, `prompt`, `subagent_type`, `model`,
-`isolation` (`"worktree"` or `"remote"`). No `readonly`, `environment`, or
+`effort`, `isolation` (`"worktree"` or `"remote"`). No `readonly`, `environment`, or
 `run_in_background` fields exist — don't invent them when translating a skill that names
 one.
 
@@ -60,15 +60,11 @@ agent (like `pstack:poteto-agent`) names it by its `plugin-name:agent-name` form
 
 ## Model slugs
 
-Verified current as of 2026-09-26: Opus 5.5 (`claude-opus-5-5`), Opus 5 (`claude-opus-5`),
-Opus 4.8 (`claude-opus-4-8`), Opus 4.6 (`claude-opus-4-6`), Fable 5.1 (`claude-fable-5-1`),
-Sonnet 5 (`claude-sonnet-5`), Sonnet 4.6 (`claude-sonnet-4-6`), Haiku 4.5
-(`claude-haiku-4-5-20251001`). These will drift — `setup-pstack` is the skill responsible
-for re-detecting what's actually available in a live session rather than trusting this
-list. Where a skill needs one hardcoded default, use `claude-opus-5-5`. Where a skill needs
-a multi-model panel, use the three `claude-opus-5-5`, `claude-fable-5-1`, `claude-sonnet-5`
-(upstream cut its panels from four to three on 2026-09-22, dropping the older Opus entry;
-this mirrors that).
+Current: Fable 5.2 (`claude-fable-5-2`), Opus 5.5 (`claude-opus-5-5`), Sonnet 5.5
+(`claude-sonnet-5-5`), Haiku 5.5 (`claude-haiku-5-5`). These will drift. `setup-pstack`
+re-detects what a live session offers. Where a skill needs one default, use
+`claude-opus-5-5`. A panel is `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`,
+with Sonnet in the seat upstream gives to Gemini.
 
 In the 2026-09-26 session, the `Agent` tool's `model` parameter accepted only family aliases
 (`opus`, `sonnet`, `haiku`, `fable`), not full slugs. The routed skills therefore carry
@@ -79,9 +75,8 @@ Cursor's `inherit-parent` / `auto` role values (omit `model`, run on the parent 
 to the literal sheet value `no model override`. Every skill that reads
 `~/.claude/pstack-models.md` leaves `model` unset for it.
 
-Cursor's reasoning-effort suffixes (`-max`, `-xhigh`, `-high`, ...) have no per-call
-equivalent: the `Agent` tool takes no effort parameter. Effort is set only in agent or skill
-frontmatter (`effort:`), so upstream's per-role budget ask in `setup-pstack` is not ported.
+Cursor's reasoning-effort suffixes (`-xhigh`, `-high`, ...) become the `Agent` tool's
+`effort` parameter. The `-fast` suffix has no per-call equivalent, so drop it.
 
 Drop Cursor-only slugs entirely (`gpt-5.6-sol-max`, `grok-4.6-fast-xhigh`, `grok-4.7-xhigh-fast`, `claude-opus-5-5-max`,
 `claude-fable-5-1-thinking-max`, `claude-opus-5-thinking-xhigh` are Cursor's own
@@ -97,6 +92,6 @@ the exact detection snippet and the skills that need it.
 
 Grep for these; each needs a real decision, not a blind swap:
 `Cursor`, `cursor`, `Bugbot` (Cursor's PR bot — no Claude Code equivalent; generalize to
-"an automated PR-review bot"), `Graphite`/`gt ` (see `TODO.md`), `.cursor/`, `.mdc`,
+"an automated PR-review bot"), `Graphite`/`gt ` (never require it), `.cursor/`, `.mdc`,
 `AskQuestion` (must become `AskUserQuestion`), `generalPurpose`, `Task tool`,
 `~/.cursor`, "Cursor cloud agent".

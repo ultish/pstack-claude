@@ -9,6 +9,55 @@ diffed against, so the next comparison only has to cover what changed since.
 
 ## Last compared
 
+- **Upstream commit:** `ab87fbc2` (origin/main on 2026-12-07; last commit touching `pstack/`: `aa9d1dfe`)
+- **Compared on:** 2026-12-07, for the items deferred on 2026-11-24 only
+- **Prior sync point:** `9e278fe4` for the deferred items, `ab87fbc2` (U22) for everything else. See the entries below.
+
+### Findings from this comparison (deferred items ported)
+
+`plugins/pstack` bumped to `0.15.0`. The deferred items now follow upstream: `agents/`,
+`poteto-mode` (SKILL, `worker.md`, every playbook, `check-plan` deleted), `how`, `why`,
+`architect`, `arena`, `interrogate`, `reflect`, `swarm`, `figure-it-out`, `setup-pstack`,
+`poteto-help`. The reference files upstream folded away are deleted. `shipping`,
+`autopilot-full` and `autopilot-stack` are ported for the first time: upstream no longer needs
+Graphite, so `TODO.md` is deleted. Upstream removed Orchestrate, so it is not ported. The
+`aa9d1dfe` edits U22 left for this unit (the Eval playbook, and the `/no-prose` and `/statechart`
+lines in `poteto-help`) are in. `no-prose` and Lean 4 `statechart` themselves came from U22. Check
+with `bash tests/upstream-parity.sh`.
+
+**Where this port differs, and why:**
+
+| Upstream | Here | Reason |
+| --- | --- | --- |
+| Cursor Projects workers | `Agent` calls | No Projects in Claude Code. The `worker.md` kickoff line covers every agent. |
+| Cursor cloud agents | `Agent` with `isolation: "remote"`, else a worktree | Closest equivalent. |
+| Root agent's store | A directory the root names in the brief | No built-in store. |
+| Origin forge (`origin pr`) | `gh` or `glab` through `scripts/git-host.sh` | No Origin CLI. GitLab support is a local feature. |
+| `~/.cursor/rules/pstack-models.mdc` | `~/.claude/pstack-models.md` plus an `@` include | No always-applied rules. |
+| Model slugs with effort (`-xhigh`) | Model plus the `Agent` tool's `effort` | Same control, separate parameter. The budget question is ported on this basis. |
+| `-fast` slugs and fast-only rules | Left out | Fast mode is a session toggle, not a per-agent choice. |
+| Gemini panel seat | `claude-sonnet-5-5` | No Gemini models. |
+| Cross-judge and adversary from another vendor | A different Claude model family | Only one vendor. |
+| `readonly` subagents | A "do not write or edit" instruction | `Agent` has no read-only flag. |
+| Agent `is_background` | Left out | `Agent` calls already run in the background. |
+| Cursor's built-in `babysit` and `create-skill` | Any same-named skill, and `plugin-dev:skill-development` | Not built in here. |
+| `disable-model-invocation: true` | Only where the local file already had it, and on `no-prose` | Skills stay model-invocable. |
+| `poteto-help` Cursor install, Custom Modes, guide links, `make-bot-ui` | Local Claude Code text | Cursor-only, or not ported. |
+| `bugbot-triage.md` names Bugbot and "the active forge" | "the bot" (Copilot review, a GitLab review job, security review) and `gh`/`glab` PR/MR list and diffs | No Bugbot or Origin here. |
+| Agent frontmatter (`is_background`, no triggers) | Claude `model`, `effort`, `color`; each description says when to use the agent | Claude Code picks agents by description and has no `is_background`. |
+| `poteto-agent` finds the skill under `~/.cursor/plugins/` | Loads `pstack:poteto-mode` with the Skill tool | Cursor-only path. |
+| Principle index entries by title | Each also names its `principle-*` skill | Skills are invoked by name here. |
+| `worker.md` | One added line: on GitLab, read PR as merge request | GitLab support is a local feature. |
+| `swarm` `cloud_base_branch` | The brief names the branch | `Agent` has no such parameter. |
+| `setup-pstack` migration of old Gemini and Grok defaults | Migrates this port's old panel list instead | Those models were never written here. |
+| `poteto-help` and recipes say "chat" | "session" | Claude Code's term. |
+| `poteto-help` says only `/setup-pstack` loads from words | Lists the local typed-only skills | Local frontmatter differs; `tests/upstream-parity.sh` checks the list. |
+
+**Still not ported from `9e278fe4..aa9d1dfe`:** README, guide, `plugin.json`, and the `harness/`
+copies.
+
+## Prior comparison (2026-12-07, U22, superseded by the entry above)
+
 - **Upstream commit:** `ab87fbc2` (origin/main on 2026-12-05; 3 commits touch `pstack/` since `9e278fe4`, the last is `aa9d1dfe`; none touch `cursor-team-kit/`)
 - **Compared on:** 2026-12-07
 - **Prior sync point:** `9e278fe4`. See the entry below.
@@ -33,6 +82,8 @@ copied from upstream `HEAD`. `plugins/pstack` bumped to `0.14.0`. `cursor-team-k
   the local Eval playbook.
 - **Not ported:** README, `docs/guide/`, and the `plugin.json` version bumps.
 - **Still deferred from U5:** the list in the entry below.
+
+Both deferrals were ported in the entry above.
 
 ## Prior comparison (2026-11-24, superseded by the entry above)
 
@@ -69,7 +120,7 @@ Method: `git merge-file` with `9580c23` as base, taking upstream where the local
 
 ### Local divergences to keep on the next sync
 
-- **Session hook options** (`plugins/pstack/hooks/hooks.json`, README env table, `poteto-help` hook paragraph): `PSTACK_ENABLE_ARENA` and `PSTACK_DISABLE_WORKTREES`. Upstream has no hook. When a playbook or skill is synced, the worktree override line still wins over its worktree instructions, so leave them as upstream. Check with `bash tests/session-hook.sh`.
+- **Session hook options** (`plugins/pstack/hooks/hooks.json`, README env table, `poteto-help` hook paragraph): `PSTACK_ENABLE_ARENA` and `PSTACK_DISABLE_WORKTREES`. Upstream has no hook. The arena line stops the model from starting `arena` itself, not skills that borrow its steps: `interrogate` and the eval playbook still spawn their own subagents, because upstream's `interrogate` runs its reviewers through arena's phases and silencing them would leave one model reviewing alone. When a sync adds another borrower, name it in the line (`tests/session-hook.sh` fails until it is). When a playbook or skill is synced, the worktree override line still wins over its worktree instructions, so leave them as upstream. Check with `bash tests/session-hook.sh`.
 
 ### Findings from this comparison (15 commits touch `pstack/` since `eb4db2b`, none touch `cursor-team-kit/`)
 
