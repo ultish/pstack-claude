@@ -1,0 +1,1 @@
+Use the installed poteto-mode skill for nontrivial engineering changes, plans, and reviews. Follow its playbook for the task. For questions about existing code or history, use how or why. Continue using the relevant skill if this is a continuation. Direct user requests and applicable project instructions take precedence.

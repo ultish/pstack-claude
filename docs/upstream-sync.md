@@ -582,7 +582,15 @@ git -C ~/Developer/pstack show <commit> -- <path>
 
 # 6. Update the date and SHA in README.md's 'Last synced' line to match, then check it:
 bash tests/upstream-sync.sh
+
+# 7. From this repository, check the Codex port after applying the Claude plugin changes.
+python3 ports/codex/codex_port.py check
 ```
+
+As part of the sync, review any flagged Codex changes and record the reviewed
+skill IDs. Update the adaptation rules where needed, then build and test the
+result. Follow the [Codex sync checklist](../ports/codex/README.md#review-an-upstream-sync).
+To update an installed copy, run `install` with the consuming project's path.
 
 Prefer step 2's commit-range log over a raw recursive `diff` of the skill
 directories — every `SKILL.md` differs from upstream by construction (it's a
