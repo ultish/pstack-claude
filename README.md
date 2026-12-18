@@ -1,6 +1,6 @@
 # pstack-claude
 
-A Claude Code port of poteto's [`pstack`](https://github.com/cursor/plugins) and the `cursor-team-kit` skills it depends on. Both come from Cursor's open-source [`cursor/plugins`](https://github.com/cursor/plugins) repo. The skills are theirs, so read the upstream repo for what `pstack` is and why you'd want it. This repo only makes it run in Claude Code.
+A Claude Code port of poteto's [`pstack`](https://github.com/cursor/plugins) and the `cursor-team-kit` skills it depends on. Both come from Cursor's open-source [`cursor/plugins`](https://github.com/cursor/plugins) repo. The skills are theirs, so read the upstream repo for what `pstack` is and why you'd want it. This repo ports it to Claude Code and builds a project-local Codex edition from the same plugins.
 
 Last synced through upstream commit [`ab87fbc2`](https://github.com/cursor/plugins/commit/ab87fbc2134ca71833bfb23e44ac4cb398960053) on 2026-12-07. `docs/upstream-sync.md` has the details, including where this port differs.
 
@@ -13,6 +13,8 @@ Last synced through upstream commit [`ab87fbc2`](https://github.com/cursor/plugi
 ```
 
 For a local clone, pass the path on disk to `/plugin marketplace add`.
+
+The Codex build includes all 75 skills from both plugins. See the [Codex installation and startup guide](ports/codex/README.md).
 
 ## Session hook and options
 
@@ -41,4 +43,4 @@ The arena line is an instruction to the model, not a hard block. Skills and play
 
 - `docs/cursor-to-claude.md` maps Cursor's tool names, frontmatter, model slugs, and paths to Claude Code's.
 - `docs/gitlab-support.md` describes `gh`/`glab` detection.
-- `docs/upstream-sync.md` records the last upstream comparison and how to run the next one.
+- [Upstream sync workflow](docs/upstream-sync.md#how-to-compare-next-time) records the last comparison and includes the Codex review step for the next sync.

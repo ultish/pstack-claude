@@ -301,20 +301,33 @@ describe("discussions to review threads", () => {
 });
 
 describe("open merge requests", () => {
-  it("parses iid as a number from GraphQL's String iid field", () => {
+  it("parses string IIDs and identifies forked and unknown source projects", () => {
     const open = parseOpenMergeRequests({
       data: {
         project: {
           mergeRequests: {
             nodes: [
-              { iid: "7", sourceBranch: "feature", targetBranch: "main" },
+              {
+                iid: "7", sourceBranch: "feature", targetBranch: "main",
+                sourceProjectId: 10, targetProjectId: 10,
+              },
+              {
+                iid: "8", sourceBranch: "fork", targetBranch: "main",
+                sourceProjectId: 20, targetProjectId: 10,
+              },
+              {
+                iid: "9", sourceBranch: "unknown", targetBranch: "main",
+                sourceProjectId: null, targetProjectId: 10,
+              },
             ],
           },
         },
       },
     });
     expect(open).toEqual([
-      { number: parsePrNumber(7), headRefName: "feature", baseRefName: "main" },
+      { number: parsePrNumber(7), headRefName: "feature", baseRefName: "main", isCrossRepository: false },
+      { number: parsePrNumber(8), headRefName: "fork", baseRefName: "main", isCrossRepository: true },
+      { number: parsePrNumber(9), headRefName: "unknown", baseRefName: "main", isCrossRepository: true },
     ]);
   });
 });

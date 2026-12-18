@@ -40,7 +40,7 @@ const MR_DISCUSSIONS_QUERY =
 const MR_PIPELINES_QUERY =
   "query MrPipelines($fullPath: ID!, $iid: String!) {\n  project(fullPath: $fullPath) {\n    mergeRequest(iid: $iid) {\n      pipelines(first: 50) {\n        nodes { sha status }\n      }\n    }\n  }\n}\n";
 const OPEN_MRS_QUERY =
-  "query OpenMrs($fullPath: ID!) {\n  project(fullPath: $fullPath) {\n    mergeRequests(state: opened, first: 100) {\n      nodes { iid sourceBranch targetBranch }\n    }\n  }\n}\n";
+  "query OpenMrs($fullPath: ID!) {\n  project(fullPath: $fullPath) {\n    mergeRequests(state: opened, first: 100) {\n      nodes { iid sourceBranch targetBranch sourceProjectId targetProjectId }\n    }\n  }\n}\n";
 
 function fullPath(repository: T.Repository): string {
   return `${repository.owner}/${repository.repo}`;
@@ -421,6 +421,9 @@ export function parseOpenMergeRequests(
         object.targetBranch,
         `mergeRequests[${index}].targetBranch`
       ),
+      isCrossRepository:
+        !Number.isSafeInteger(object.sourceProjectId) ||
+        object.sourceProjectId !== object.targetProjectId,
     };
   });
 }

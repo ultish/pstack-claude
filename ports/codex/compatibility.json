@@ -1,0 +1,805 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "cursor-team-kit/check-compiler-errors": {
+      "name": "check-compiler-errors",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "4f90418afb0cca642e8ed93b336db3f8b925e6e7e1e529d21ba3bc98dc8e0f21",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/control-cli": {
+      "name": "control-cli",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "6fd27fcaeb6427e86434bcd174c35a5dc4b20485d10eb989ebdcbc887b6b7ec0",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/control-ui": {
+      "name": "control-ui",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "59cda2b336d66e87b8b6ce21feedd7ba464cdc5d8b1b340cb09fd08df4b2dd3f",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/deslop": {
+      "name": "deslop",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "c87c5a129471c1d4d2ca72c195dbf2f1c95be77bad3428b631a6f1bbeb7a17d2",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/fix-ci": {
+      "name": "fix-ci",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "scripts/git-host.sh",
+          "source": "plugins/cursor-team-kit/scripts/git-host.sh"
+        }
+      ],
+      "reviewedDigest": "655642a6e63076a1c9df919a8d7f4a47dffca4eeb50dffa2ee2770f272ddec3d",
+      "status": "adapted"
+    },
+    "cursor-team-kit/fix-merge-conflicts": {
+      "name": "fix-merge-conflicts",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "f41918fbcc549378382dba5b52b4aa0de43c56b6bae74acecde0e987bff9e1e2",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/get-pr-comments": {
+      "name": "get-pr-comments",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "scripts/git-host.sh",
+          "source": "plugins/cursor-team-kit/scripts/git-host.sh"
+        }
+      ],
+      "reviewedDigest": "b513bbfbacc83a93395206960b3b583e7bd66ee7322c5984bcd24bd4f98409e3",
+      "status": "adapted"
+    },
+    "cursor-team-kit/make-pr-easy-to-review": {
+      "name": "make-pr-easy-to-review",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "scripts/git-host.sh",
+          "source": "plugins/cursor-team-kit/scripts/git-host.sh"
+        }
+      ],
+      "reviewedDigest": "ca312289dac4ff2c52dd41128a8e80c354112ea8bd06e86dadf74c3f9d117777",
+      "status": "adapted"
+    },
+    "cursor-team-kit/new-branch-and-pr": {
+      "name": "new-branch-and-pr",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "scripts/git-host.sh",
+          "source": "plugins/cursor-team-kit/scripts/git-host.sh"
+        }
+      ],
+      "reviewedDigest": "2cbcf75549bca321ccfb1734d970e88a09a4172182316b966a43226fcfe2cc13",
+      "status": "adapted"
+    },
+    "cursor-team-kit/pr-review-canvas": {
+      "name": "pr-review-canvas",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "scripts/git-host.sh",
+          "source": "plugins/cursor-team-kit/scripts/git-host.sh"
+        },
+        {
+          "destination": "references/gitlab-support.md",
+          "source": "docs/gitlab-support.md"
+        }
+      ],
+      "reviewedDigest": "2e6a6f56d9c978789f0f7532c76b0b111c2df582be6095d6dfa170d5be1597c5",
+      "status": "adapted"
+    },
+    "cursor-team-kit/review-and-ship": {
+      "name": "review-and-ship",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "scripts/git-host.sh",
+          "source": "plugins/cursor-team-kit/scripts/git-host.sh"
+        },
+        {
+          "destination": "references/gitlab-support.md",
+          "source": "docs/gitlab-support.md"
+        }
+      ],
+      "reviewedDigest": "4f559e0bca35e0d9a1d21a0344cb290eaebf0c8854a1153c25d286b7b23710d8",
+      "status": "adapted"
+    },
+    "cursor-team-kit/run-smoke-tests": {
+      "name": "run-smoke-tests",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "605f89ec19544879138ac7f527d873885868713149c373487261421252b02905",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/thermo-nuclear-code-quality-review": {
+      "name": "thermo-nuclear-code-quality-review",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "3b61e43e73e6ae89583b8685012272d6784c55d3a76f29844cdc48fa1ca044f4",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/verify-this": {
+      "name": "verify-this",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "88a237ff88e87906c3fde85d8ea654422ab7e2de53be0bdef002d24e7bbd5352",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/weekly-review": {
+      "name": "weekly-review",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "40684452093a338fb21a92e8eacd7e10ae5c6849b0824440992449f6747db1b6",
+      "status": "passthrough"
+    },
+    "cursor-team-kit/what-did-i-get-done": {
+      "name": "what-did-i-get-done",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "994e27242c3e3c2d44e3ee2d058699004b38673b1796dcbf62c7747e241d3133",
+      "status": "passthrough"
+    },
+    "pstack/architect": {
+      "name": "architect",
+      "requires": [
+        "pstack/arena"
+      ],
+      "resources": [],
+      "reviewedDigest": "6e9e5721fe0a0b1589bc219689896e8d73300fe4788194f5b78fa4b5ee316302",
+      "status": "adapted"
+    },
+    "pstack/arena": {
+      "name": "arena",
+      "requires": [
+        "pstack/poteto-mode"
+      ],
+      "resources": [],
+      "reviewedDigest": "21c73af542ecd30f9854c50d708dbc3c8bf74857a32d49cb063583783d766b1d",
+      "status": "adapted"
+    },
+    "pstack/automate-me": {
+      "name": "automate-me",
+      "requires": [
+        "pstack/poteto-mode",
+        "pstack/recall",
+        "pstack/unslop"
+      ],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "6cfeaacd7f47f18693256bc882d1131c711a9296cb6048ff585f1db8f89f4f1e",
+      "status": "adapted"
+    },
+    "pstack/benchmark-checklist": {
+      "name": "benchmark-checklist",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "def29e1a46d81d47443d2f5afdf2fa908e6b7d04feeb20838b97dcffdb98cef3",
+      "status": "passthrough"
+    },
+    "pstack/blast-radius": {
+      "name": "blast-radius",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "343983a654854b681ce65f8f0d24da3931eae8f76742ce4d4ccf3d727d727029",
+      "status": "passthrough"
+    },
+    "pstack/bro": {
+      "name": "bro",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "ba7db46ddb3ee909005cd2991605bae7a4edd9e1a2677642f82732e72ae439de",
+      "status": "passthrough"
+    },
+    "pstack/correct": {
+      "name": "correct",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "3ea5723f02cdc534a81a40cc6ea5f0201e28611be2b2f9837f793462591f2591",
+      "status": "adapted"
+    },
+    "pstack/create-formal-verification-skill": {
+      "name": "create-formal-verification-skill",
+      "requires": [
+        "pstack/statechart"
+      ],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "d62f7c163f670fb610e092cada9be9c693ae2ee4797f680dff51804270646263",
+      "status": "adapted"
+    },
+    "pstack/create-verification-skill": {
+      "name": "create-verification-skill",
+      "requires": [
+        "pstack/maintain-verification-skill"
+      ],
+      "resources": [],
+      "reviewedDigest": "3c2dfe55a0fb348863103604a24fb16ffd1e65ac7ebb6383f4b8237954224047",
+      "status": "adapted"
+    },
+    "pstack/figure-it-out": {
+      "name": "figure-it-out",
+      "requires": [
+        "pstack/architect",
+        "pstack/poteto-mode",
+        "pstack/principle-encode-lessons-in-structure",
+        "pstack/principle-foundational-thinking",
+        "pstack/principle-laziness-protocol",
+        "pstack/principle-never-block-on-the-human",
+        "pstack/principle-prove-it-works",
+        "pstack/principle-separate-before-serializing-shared-state",
+        "pstack/principle-sequence-verifiable-units",
+        "pstack/show-me-your-work"
+      ],
+      "resources": [],
+      "reviewedDigest": "84a673022dfbfb33c9fe55fa240d8f4db36bb039fdab8fdfca2ac914de18718b",
+      "status": "adapted"
+    },
+    "pstack/how": {
+      "name": "how",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "91c18044c0a9f48ea4d78f5e3d452c130adc5c32722b03a8c7a1cc46c9dde42e",
+      "status": "adapted"
+    },
+    "pstack/in-your-own-words": {
+      "name": "in-your-own-words",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "a63a7cdfe3e398a4c10469ee22ef0ac9c982ada3bb4728bedab5d6a4808e3b27",
+      "status": "adapted"
+    },
+    "pstack/interrogate": {
+      "name": "interrogate",
+      "requires": [
+        "pstack/arena",
+        "pstack/in-your-own-words"
+      ],
+      "resources": [],
+      "reviewedDigest": "e43d084de24a14e2a35f6e397280e995524311c84b90be64fc23aad2d32c53ef",
+      "status": "adapted"
+    },
+    "pstack/ketchup": {
+      "name": "ketchup",
+      "requires": [
+        "pstack/bro"
+      ],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "56c9d9c4ef5d885c19cebebdd690ab9c4f88d0188438b169a5c5928705813832",
+      "status": "adapted"
+    },
+    "pstack/ketchup-video": {
+      "name": "ketchup-video",
+      "requires": [
+        "pstack/ketchup"
+      ],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "929206f8985cb6e6bf44dde0645f15e16d70df0b7e70c11997148bd97d5a7b88",
+      "status": "adapted"
+    },
+    "pstack/maintain-formal-verification-skill": {
+      "name": "maintain-formal-verification-skill",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "d664af09926ddb0196be12538246d94fd7b112be255cff4989832eb27930ecb2",
+      "status": "adapted"
+    },
+    "pstack/maintain-verification-skill": {
+      "name": "maintain-verification-skill",
+      "requires": [
+        "pstack/create-verification-skill"
+      ],
+      "resources": [],
+      "reviewedDigest": "e64899e6f406ad81662782baf99c71cc73693c53e3bc499c99431369aeb9f7fc",
+      "status": "adapted"
+    },
+    "pstack/no-comments": {
+      "name": "no-comments",
+      "requires": [
+        "pstack/architect",
+        "pstack/poteto-mode",
+        "pstack/why"
+      ],
+      "resources": [
+        {
+          "destination": "references/comment-sicko.md",
+          "source": "plugins/pstack/agents/comment-sicko.md"
+        }
+      ],
+      "reviewedDigest": "1f3bfae54bf758aed691e49fa5e2d76ce935729c9bfd3b9b85281a600e4978d3",
+      "status": "adapted"
+    },
+    "pstack/no-prose": {
+      "name": "no-prose",
+      "requires": [
+        "pstack/poteto-mode",
+        "pstack/principle-encode-lessons-in-structure"
+      ],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "c6be8094ff2d12d75e221b1675022295b7b64702cfee98e20d591305aa1e96d9",
+      "status": "adapted"
+    },
+    "pstack/poteto-help": {
+      "name": "poteto-help",
+      "requires": [
+        "pstack/architect",
+        "pstack/arena",
+        "pstack/automate-me",
+        "pstack/benchmark-checklist",
+        "pstack/blast-radius",
+        "pstack/bro",
+        "pstack/correct",
+        "pstack/create-formal-verification-skill",
+        "pstack/create-verification-skill",
+        "pstack/figure-it-out",
+        "pstack/how",
+        "pstack/in-your-own-words",
+        "pstack/interrogate",
+        "pstack/ketchup",
+        "pstack/ketchup-video",
+        "pstack/maintain-formal-verification-skill",
+        "pstack/maintain-verification-skill",
+        "pstack/no-comments",
+        "pstack/no-prose",
+        "pstack/poteto-mode",
+        "pstack/recall",
+        "pstack/reflect",
+        "pstack/reframe",
+        "pstack/setup-pstack",
+        "pstack/sharpen",
+        "pstack/show-me-your-work",
+        "pstack/statechart",
+        "pstack/swarm",
+        "pstack/tdd",
+        "pstack/teach",
+        "pstack/technical-writing",
+        "pstack/typescript-best-practices",
+        "pstack/unslop",
+        "pstack/why"
+      ],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "3e5c253a7add60cc28b933c5ba24ae1bb4401fd2c27660ffc9f3f28c8f84a1f9",
+      "status": "adapted"
+    },
+    "pstack/poteto-mode": {
+      "name": "poteto-mode",
+      "requires": [
+        "cursor-team-kit/control-cli",
+        "cursor-team-kit/control-ui",
+        "cursor-team-kit/deslop",
+        "pstack/architect",
+        "pstack/arena",
+        "pstack/benchmark-checklist",
+        "pstack/figure-it-out",
+        "pstack/interrogate",
+        "pstack/no-comments",
+        "pstack/principle-attack-the-premise",
+        "pstack/principle-boundary-discipline",
+        "pstack/principle-build-the-lever",
+        "pstack/principle-encode-lessons-in-structure",
+        "pstack/principle-exhaust-the-design-space",
+        "pstack/principle-experience-first",
+        "pstack/principle-explain-the-number",
+        "pstack/principle-fix-root-causes",
+        "pstack/principle-foundational-thinking",
+        "pstack/principle-guard-the-context-window",
+        "pstack/principle-laziness-protocol",
+        "pstack/principle-make-operations-idempotent",
+        "pstack/principle-migrate-callers-then-delete-legacy-apis",
+        "pstack/principle-minimize-reader-load",
+        "pstack/principle-model-the-domain",
+        "pstack/principle-never-block-on-the-human",
+        "pstack/principle-outcome-oriented-execution",
+        "pstack/principle-prove-it-works",
+        "pstack/principle-redesign-from-first-principles",
+        "pstack/principle-separate-before-serializing-shared-state",
+        "pstack/principle-sequence-verifiable-units",
+        "pstack/principle-subtract-before-you-add",
+        "pstack/principle-test-behavior-not-implementation",
+        "pstack/principle-type-system-discipline",
+        "pstack/recall",
+        "pstack/setup-pstack",
+        "pstack/show-me-your-work",
+        "pstack/swarm",
+        "pstack/tdd",
+        "pstack/unslop",
+        "pstack/why"
+      ],
+      "resources": [
+        {
+          "destination": "scripts/git-host.sh",
+          "source": "plugins/pstack/scripts/git-host.sh"
+        },
+        {
+          "destination": "references/gitlab-support.md",
+          "source": "docs/gitlab-support.md"
+        },
+        {
+          "destination": "delegation.md",
+          "source": "ports/codex/poteto-mode/delegation.md"
+        },
+        {
+          "destination": "hooks/session-start.py",
+          "source": "ports/codex/resources/session-start.py"
+        },
+        {
+          "destination": "hooks/session-start.md",
+          "source": "ports/codex/resources/session-start.md"
+        },
+        {
+          "source": "plugins/pstack/hooks/hooks.json"
+        },
+        {
+          "source": "plugins/pstack/hooks/session-start-context.md"
+        }
+      ],
+      "reviewedDigest": "8256ebc115ee471485bd56b638511b38a8f9ee0c1df34a684f1097853ca469ef",
+      "status": "adapted"
+    },
+    "pstack/principle-attack-the-premise": {
+      "name": "principle-attack-the-premise",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "55ffd47b504464a6f1c0ac0d557d4d710c7a1385516d1d66ca32f219e50316a0",
+      "status": "passthrough"
+    },
+    "pstack/principle-boundary-discipline": {
+      "name": "principle-boundary-discipline",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "b5b944fb99b602e13dc127f272d43489050b84427e2959e85ebb905b9d296c1b",
+      "status": "passthrough"
+    },
+    "pstack/principle-build-the-lever": {
+      "name": "principle-build-the-lever",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "fd703a1c49026c6ba1a9557a98a8ee1af514aab3601c21732e8cc542c967adcb",
+      "status": "passthrough"
+    },
+    "pstack/principle-encode-lessons-in-structure": {
+      "name": "principle-encode-lessons-in-structure",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "03af076e24956c99989c03a0743dc84e77d54a1b8a931d7348a92e29be0f9d63",
+      "status": "passthrough"
+    },
+    "pstack/principle-exhaust-the-design-space": {
+      "name": "principle-exhaust-the-design-space",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "78eb7a62dbff5766822034ff769a01f0377aab59deb930bb57fcfa2036b741de",
+      "status": "passthrough"
+    },
+    "pstack/principle-experience-first": {
+      "name": "principle-experience-first",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "0b96aa9a052dacc196c5454aca5a85ec610d06414e5a026e86b5bf795204dd89",
+      "status": "passthrough"
+    },
+    "pstack/principle-explain-the-number": {
+      "name": "principle-explain-the-number",
+      "requires": [
+        "pstack/benchmark-checklist"
+      ],
+      "resources": [],
+      "reviewedDigest": "d50ac9131c94c77fd7e2e35684702e44ef2ba34ebb9defe4dab9b1cc1c9a52a9",
+      "status": "passthrough"
+    },
+    "pstack/principle-fix-root-causes": {
+      "name": "principle-fix-root-causes",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "66e85617beb4a60355da761fb20736e053cce135dfd1529d6b4942932768aa05",
+      "status": "passthrough"
+    },
+    "pstack/principle-foundational-thinking": {
+      "name": "principle-foundational-thinking",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "a8eed3b07b12fcaa109e02aac5b3cfcaf2352f369ead9360accf20ff737bfe0f",
+      "status": "passthrough"
+    },
+    "pstack/principle-guard-the-context-window": {
+      "name": "principle-guard-the-context-window",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "c152844c9dbada6cb886fced60e29b472fcd3cb836a5e7e991906b817f6ce88e",
+      "status": "passthrough"
+    },
+    "pstack/principle-laziness-protocol": {
+      "name": "principle-laziness-protocol",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "59ee74073eb75c986242c2181a8ab8e79ac55ba34e330b5a2be8fed940dd2042",
+      "status": "passthrough"
+    },
+    "pstack/principle-make-operations-idempotent": {
+      "name": "principle-make-operations-idempotent",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "5fb51d90ca762fdbedac64782618c9e58a2ef1059ec8485044a339796896cede",
+      "status": "passthrough"
+    },
+    "pstack/principle-migrate-callers-then-delete-legacy-apis": {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "13a71f1a0634cec30464620d7e6ddf73025a9abfd93b4b5174649561af57c6e4",
+      "status": "passthrough"
+    },
+    "pstack/principle-minimize-reader-load": {
+      "name": "principle-minimize-reader-load",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "2f77b2b50ba32f5f1b3eeb2b53a562e49b33c46fc05fd516459a165751aa403a",
+      "status": "passthrough"
+    },
+    "pstack/principle-model-the-domain": {
+      "name": "principle-model-the-domain",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "696606e913222135828266ef286dcd1db529bcf39bb806bf6006ed755fd4a265",
+      "status": "passthrough"
+    },
+    "pstack/principle-never-block-on-the-human": {
+      "name": "principle-never-block-on-the-human",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "4a150ba6ccbd0d39bbadd2324d6061aa57b61a13c64988ef101995c60d13e928",
+      "status": "passthrough"
+    },
+    "pstack/principle-outcome-oriented-execution": {
+      "name": "principle-outcome-oriented-execution",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "5f1805767e62e9b391f3a7b8ef946fc90983809f04678526a57d196c1d006041",
+      "status": "passthrough"
+    },
+    "pstack/principle-prove-it-works": {
+      "name": "principle-prove-it-works",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "a6be116e81539201033456337722c7a4fed81031aeae991686dcf4c8c161e678",
+      "status": "passthrough"
+    },
+    "pstack/principle-redesign-from-first-principles": {
+      "name": "principle-redesign-from-first-principles",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "6f430dd1c820c5846debde61e94cda7ba4508396e25cefab238c5fb89a4c0256",
+      "status": "passthrough"
+    },
+    "pstack/principle-separate-before-serializing-shared-state": {
+      "name": "principle-separate-before-serializing-shared-state",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "0cae3189b5d4387ca0207b6fde2d4750e624e7edd4c762b7cfb370a96de2c91e",
+      "status": "passthrough"
+    },
+    "pstack/principle-sequence-verifiable-units": {
+      "name": "principle-sequence-verifiable-units",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "97bf311394f0c4b7e58df314a646950e57950c1f44a65cac1a6fa2af67013746",
+      "status": "passthrough"
+    },
+    "pstack/principle-subtract-before-you-add": {
+      "name": "principle-subtract-before-you-add",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "b1e8f61a456d44a019c2b0a3875d95697cc4973214664c7a15c6a1a0471cbc97",
+      "status": "passthrough"
+    },
+    "pstack/principle-test-behavior-not-implementation": {
+      "name": "principle-test-behavior-not-implementation",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "3e794ed8207f58fa47deede1ca623f9d10358f83dec546d56481a482acdc62c1",
+      "status": "passthrough"
+    },
+    "pstack/principle-type-system-discipline": {
+      "name": "principle-type-system-discipline",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "27b40076ae15069a37cd7033981edffd77ae48ff76d3a95cd456ff8a05151627",
+      "status": "passthrough"
+    },
+    "pstack/recall": {
+      "name": "recall",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "scripts/history.py",
+          "source": "ports/codex/resources/history.py"
+        }
+      ],
+      "reviewedDigest": "2993265690d102462f515d1a0d52afee47a05755d137adcc397ddb8f75d7448a",
+      "status": "adapted"
+    },
+    "pstack/reflect": {
+      "name": "reflect",
+      "requires": [
+        "pstack/recall"
+      ],
+      "resources": [],
+      "reviewedDigest": "7495168bfdd4ad8cd4afd57ca35096fe0ee3a82778087e99fdbb0550fafb2326",
+      "status": "adapted"
+    },
+    "pstack/reframe": {
+      "name": "reframe",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "f78892c41cec7b80531b81fb737060705e3660a99b96f8f235ad73e7ba29960a",
+      "status": "adapted"
+    },
+    "pstack/setup-pstack": {
+      "name": "setup-pstack",
+      "requires": [
+        "pstack/create-formal-verification-skill",
+        "pstack/create-verification-skill"
+      ],
+      "resources": [],
+      "reviewedDigest": "c059cdc67bc5ece4fbe90baf05ba39556ef2705284b7c123f4ff7b960e21820c",
+      "status": "adapted"
+    },
+    "pstack/sharpen": {
+      "name": "sharpen",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "7827c065dbc309de1aa9b2d727efc75dc7ecc0d2e85f2524716ef3df858eb844",
+      "status": "adapted"
+    },
+    "pstack/show-me-your-work": {
+      "name": "show-me-your-work",
+      "requires": [
+        "pstack/recall"
+      ],
+      "resources": [],
+      "reviewedDigest": "1cae485911171d380254d1c58ed853ba53f2454ce4012bec6271e672d93b1f27",
+      "status": "adapted"
+    },
+    "pstack/statechart": {
+      "name": "statechart",
+      "requires": [],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "f11ae2630b03486533d7494de5798688f922203113cd5f1e9fb2c215a3dac033",
+      "status": "adapted"
+    },
+    "pstack/swarm": {
+      "name": "swarm",
+      "requires": [
+        "pstack/poteto-mode"
+      ],
+      "resources": [],
+      "reviewedDigest": "c5dd990828888e2ede7766389e1a926b2e5c36a7bd810c9449607c34bf8c6591",
+      "status": "adapted"
+    },
+    "pstack/tdd": {
+      "name": "tdd",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "1fe685f4e912afad518ae70029110afeb1b6d30c954802e28ca193c5f9352f49",
+      "status": "passthrough"
+    },
+    "pstack/teach": {
+      "name": "teach",
+      "requires": [
+        "pstack/how",
+        "pstack/unslop",
+        "pstack/why"
+      ],
+      "resources": [],
+      "reviewedDigest": "c297bb522feed4fc0861890720d0285c6e8335f92ce30692bda64212e801641a",
+      "status": "passthrough"
+    },
+    "pstack/technical-writing": {
+      "name": "technical-writing",
+      "requires": [
+        "pstack/unslop"
+      ],
+      "resources": [],
+      "reviewedDigest": "d8793ca52386f3f57f712e66181fa0bd19a7a9385f9fc720bd710e9184605a88",
+      "status": "passthrough"
+    },
+    "pstack/typescript-best-practices": {
+      "name": "typescript-best-practices",
+      "requires": [
+        "pstack/principle-boundary-discipline",
+        "pstack/principle-type-system-discipline"
+      ],
+      "resources": [
+        {
+          "destination": "agents/openai.yaml",
+          "source": "ports/codex/resources/explicit-only.yaml"
+        }
+      ],
+      "reviewedDigest": "11f37bb8676b349d40dc5d441b88a19fe0f86837f917f2436bba7999afba6a16",
+      "status": "adapted"
+    },
+    "pstack/unslop": {
+      "name": "unslop",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "118cabd5cfbb0fe640dc0d0ce079d10f2a7165b2ae6065aa62043ab5c5dd37b8",
+      "status": "passthrough"
+    },
+    "pstack/why": {
+      "name": "why",
+      "requires": [],
+      "resources": [],
+      "reviewedDigest": "63a21a9d400ed64d4ae7c81fbab3622250849958e5d7b4f9f1444e66a539bdc9",
+      "status": "passthrough"
+    }
+  }
+}
